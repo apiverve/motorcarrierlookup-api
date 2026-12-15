@@ -52,6 +52,8 @@ declare module '@apiverve/motorcarrierlookup' {
       priorRevocation:          null;
       authority:                Authority;
       insurance:                Insurance;
+      inspections:              Inspections;
+      crashes:                  Crashes;
       dataAsOf:                 DataAsOf;
   }
   
@@ -80,10 +82,20 @@ declare module '@apiverve/motorcarrierlookup' {
       enterprise:     boolean | null;
   }
   
+  interface Crashes {
+      total:   number | null;
+      fatal:   number | null;
+      injury:  number | null;
+      towAway: number | null;
+      from:    Date | null;
+      to:      Date | null;
+  }
+  
   interface DataAsOf {
       census:       Date | null;
       licensing:    Date | null;
       outOfService: Date | null;
+      inspections:  Date | null;
   }
   
   interface Docket {
@@ -113,6 +125,23 @@ declare module '@apiverve/motorcarrierlookup' {
       interstateDrivers: number | null;
       intrastateDrivers: number | null;
       sizeBand:          null | string;
+  }
+  
+  interface Inspections {
+      total:                   number | null;
+      driver:                  number | null;
+      vehicle:                 number | null;
+      driverOutOfService:      number | null;
+      vehicleOutOfService:     number | null;
+      driverOutOfServiceRate:  number | null;
+      vehicleOutOfServiceRate: number | null;
+      nationalAverage:         NationalAverage;
+      windowMonths:            number | null;
+  }
+  
+  interface NationalAverage {
+      driverOutOfServiceRate:  number | null;
+      vehicleOutOfServiceRate: number | null;
   }
   
   interface Insurance {
