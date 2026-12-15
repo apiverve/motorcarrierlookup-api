@@ -83,6 +83,8 @@ class MotorcarrierlookupData {
   dynamic priorRevocation;
   MotorcarrierlookupDataAuthority? authority;
   MotorcarrierlookupDataInsurance? insurance;
+  MotorcarrierlookupDataInspections? inspections;
+  MotorcarrierlookupDataCrashes? crashes;
   MotorcarrierlookupDataDataasof? dataAsOf;
 
   MotorcarrierlookupData({
@@ -113,6 +115,8 @@ class MotorcarrierlookupData {
     this.priorRevocation,
     this.authority,
     this.insurance,
+    this.inspections,
+    this.crashes,
     this.dataAsOf,
   });
 
@@ -144,6 +148,8 @@ class MotorcarrierlookupData {
       priorRevocation: json['priorRevocation'],
       authority: json['authority'] != null ? MotorcarrierlookupDataAuthority.fromJson(json['authority']) : null,
       insurance: json['insurance'] != null ? MotorcarrierlookupDataInsurance.fromJson(json['insurance']) : null,
+      inspections: json['inspections'] != null ? MotorcarrierlookupDataInspections.fromJson(json['inspections']) : null,
+      crashes: json['crashes'] != null ? MotorcarrierlookupDataCrashes.fromJson(json['crashes']) : null,
       dataAsOf: json['dataAsOf'] != null ? MotorcarrierlookupDataDataasof.fromJson(json['dataAsOf']) : null,
     );
 }
@@ -532,21 +538,102 @@ class MotorcarrierlookupDataInsurancePoliciesItem {
     );
 }
 
+class MotorcarrierlookupDataInspections {
+  num? total;
+  num? driver;
+  num? vehicle;
+  num? driverOutOfService;
+  num? vehicleOutOfService;
+  num? driverOutOfServiceRate;
+  num? vehicleOutOfServiceRate;
+  MotorcarrierlookupDataInspectionsNationalaverage? nationalAverage;
+  num? windowMonths;
+
+  MotorcarrierlookupDataInspections({
+    this.total,
+    this.driver,
+    this.vehicle,
+    this.driverOutOfService,
+    this.vehicleOutOfService,
+    this.driverOutOfServiceRate,
+    this.vehicleOutOfServiceRate,
+    this.nationalAverage,
+    this.windowMonths,
+  });
+
+  factory MotorcarrierlookupDataInspections.fromJson(Map<String, dynamic> json) => MotorcarrierlookupDataInspections(
+      total: json['total'],
+      driver: json['driver'],
+      vehicle: json['vehicle'],
+      driverOutOfService: json['driverOutOfService'],
+      vehicleOutOfService: json['vehicleOutOfService'],
+      driverOutOfServiceRate: json['driverOutOfServiceRate'],
+      vehicleOutOfServiceRate: json['vehicleOutOfServiceRate'],
+      nationalAverage: json['nationalAverage'] != null ? MotorcarrierlookupDataInspectionsNationalaverage.fromJson(json['nationalAverage']) : null,
+      windowMonths: json['windowMonths'],
+    );
+}
+
+class MotorcarrierlookupDataInspectionsNationalaverage {
+  num? driverOutOfServiceRate;
+  num? vehicleOutOfServiceRate;
+
+  MotorcarrierlookupDataInspectionsNationalaverage({
+    this.driverOutOfServiceRate,
+    this.vehicleOutOfServiceRate,
+  });
+
+  factory MotorcarrierlookupDataInspectionsNationalaverage.fromJson(Map<String, dynamic> json) => MotorcarrierlookupDataInspectionsNationalaverage(
+      driverOutOfServiceRate: json['driverOutOfServiceRate'],
+      vehicleOutOfServiceRate: json['vehicleOutOfServiceRate'],
+    );
+}
+
+class MotorcarrierlookupDataCrashes {
+  num? total;
+  num? fatal;
+  num? injury;
+  num? towAway;
+  String? from;
+  String? to;
+
+  MotorcarrierlookupDataCrashes({
+    this.total,
+    this.fatal,
+    this.injury,
+    this.towAway,
+    this.from,
+    this.to,
+  });
+
+  factory MotorcarrierlookupDataCrashes.fromJson(Map<String, dynamic> json) => MotorcarrierlookupDataCrashes(
+      total: json['total'],
+      fatal: json['fatal'],
+      injury: json['injury'],
+      towAway: json['towAway'],
+      from: json['from'],
+      to: json['to'],
+    );
+}
+
 class MotorcarrierlookupDataDataasof {
   String? census;
   String? licensing;
   String? outOfService;
+  String? inspections;
 
   MotorcarrierlookupDataDataasof({
     this.census,
     this.licensing,
     this.outOfService,
+    this.inspections,
   });
 
   factory MotorcarrierlookupDataDataasof.fromJson(Map<String, dynamic> json) => MotorcarrierlookupDataDataasof(
       census: json['census'],
       licensing: json['licensing'],
       outOfService: json['outOfService'],
+      inspections: json['inspections'],
     );
 }
 

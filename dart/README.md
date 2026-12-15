@@ -13,7 +13,7 @@ Add this to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  apiverve_motorcarrierlookup: ^1.2.7
+  apiverve_motorcarrierlookup: ^1.2.8
 ```
 
 Then run:
@@ -98,11 +98,6 @@ void main() async {
         "docket": "MC135797",
         "prefix": "MC",
         "status": "active"
-      },
-      {
-        "docket": "FF051075",
-        "prefix": "FF",
-        "status": "active"
       }
     ],
     "fleet": {
@@ -118,7 +113,7 @@ void main() async {
     "hazmat": true,
     "mcs150": {
       "date": "2025-07-07",
-      "ageDays": 495,
+      "ageDays": 520,
       "mileage": 1629835251,
       "mileageYear": 2024
     },
@@ -171,7 +166,7 @@ void main() async {
         "tripLeased": 0
       }
     },
-    "dunsNumber": "6338552",
+    "dunsNumber": "006338552",
     "priorRevocation": null,
     "authority": {
       "common": "active",
@@ -195,7 +190,7 @@ void main() async {
         "enterprise": false
       },
       "firstGrantedDate": "1976-12-06",
-      "authorityAgeDays": 18240
+      "authorityAgeDays": 18265
     },
     "insurance": {
       "bipdRequiredUsd": 1000000,
@@ -254,10 +249,33 @@ void main() async {
         }
       ]
     },
+    "inspections": {
+      "total": 20279,
+      "driver": 20263,
+      "vehicle": 11137,
+      "driverOutOfService": 155,
+      "vehicleOutOfService": 2484,
+      "driverOutOfServiceRate": 0.76,
+      "vehicleOutOfServiceRate": 22.3,
+      "nationalAverage": {
+        "driverOutOfServiceRate": 6.14,
+        "vehicleOutOfServiceRate": 22.59
+      },
+      "windowMonths": 24
+    },
+    "crashes": {
+      "total": 1540,
+      "fatal": 42,
+      "injury": 531,
+      "towAway": 1482,
+      "from": "2024-10-30",
+      "to": "2026-10-29"
+    },
     "dataAsOf": {
-      "census": "2026-11-14T07:58:48.003Z",
-      "licensing": "2026-11-14T07:58:48.003Z",
-      "outOfService": "2026-11-14T07:58:54.373Z"
+      "census": "2026-12-05T06:00:12.747Z",
+      "licensing": "2026-12-05T06:00:12.747Z",
+      "outOfService": "2026-12-05T06:00:20.742Z",
+      "inspections": "2026-12-05T06:00:12.747Z"
     }
   }
 }
