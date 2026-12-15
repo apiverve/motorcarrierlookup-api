@@ -102,7 +102,7 @@ namespace APIVerve.API.MotorCarrierLookup
         public Equipment Equipment { get; set; }
 
         [JsonProperty("dunsNumber")]
-        public long? DunsNumber { get; set; }
+        public string DunsNumber { get; set; }
 
         [JsonProperty("priorRevocation")]
         public object PriorRevocation { get; set; }
@@ -112,6 +112,12 @@ namespace APIVerve.API.MotorCarrierLookup
 
         [JsonProperty("insurance")]
         public Insurance Insurance { get; set; }
+
+        [JsonProperty("inspections")]
+        public Inspections Inspections { get; set; }
+
+        [JsonProperty("crashes")]
+        public Crashes Crashes { get; set; }
 
         [JsonProperty("dataAsOf")]
         public DataAsOf DataAsOf { get; set; }
@@ -174,6 +180,27 @@ namespace APIVerve.API.MotorCarrierLookup
         public bool? Enterprise { get; set; }
     }
 
+    public partial class Crashes
+    {
+        [JsonProperty("total")]
+        public long? Total { get; set; }
+
+        [JsonProperty("fatal")]
+        public long? Fatal { get; set; }
+
+        [JsonProperty("injury")]
+        public long? Injury { get; set; }
+
+        [JsonProperty("towAway")]
+        public long? TowAway { get; set; }
+
+        [JsonProperty("from")]
+        public DateTimeOffset? From { get; set; }
+
+        [JsonProperty("to")]
+        public DateTimeOffset? To { get; set; }
+    }
+
     public partial class DataAsOf
     {
         [JsonProperty("census")]
@@ -184,6 +211,9 @@ namespace APIVerve.API.MotorCarrierLookup
 
         [JsonProperty("outOfService")]
         public DateTimeOffset? OutOfService { get; set; }
+
+        [JsonProperty("inspections")]
+        public DateTimeOffset? Inspections { get; set; }
     }
 
     public partial class Docket
@@ -247,6 +277,45 @@ namespace APIVerve.API.MotorCarrierLookup
 
         [JsonProperty("sizeBand")]
         public string SizeBand { get; set; }
+    }
+
+    public partial class Inspections
+    {
+        [JsonProperty("total")]
+        public long? Total { get; set; }
+
+        [JsonProperty("driver")]
+        public long? Driver { get; set; }
+
+        [JsonProperty("vehicle")]
+        public long? Vehicle { get; set; }
+
+        [JsonProperty("driverOutOfService")]
+        public long? DriverOutOfService { get; set; }
+
+        [JsonProperty("vehicleOutOfService")]
+        public long? VehicleOutOfService { get; set; }
+
+        [JsonProperty("driverOutOfServiceRate")]
+        public double? DriverOutOfServiceRate { get; set; }
+
+        [JsonProperty("vehicleOutOfServiceRate")]
+        public double? VehicleOutOfServiceRate { get; set; }
+
+        [JsonProperty("nationalAverage")]
+        public NationalAverage NationalAverage { get; set; }
+
+        [JsonProperty("windowMonths")]
+        public long? WindowMonths { get; set; }
+    }
+
+    public partial class NationalAverage
+    {
+        [JsonProperty("driverOutOfServiceRate")]
+        public double? DriverOutOfServiceRate { get; set; }
+
+        [JsonProperty("vehicleOutOfServiceRate")]
+        public double? VehicleOutOfServiceRate { get; set; }
     }
 
     public partial class Insurance
